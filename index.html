@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Voku.Studio™</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Fragment+Mono&display=swap');
+        body { font-family: 'Archivo', sans-serif; background-color: #fffdfc; color: #0a0a0a; }
+        .voku-font { font-family: 'Fragment Mono', monospace; }
+        .hamburger-menu { transition: transform 0.3s ease; }
+        .active .line1 { transform: rotate(45deg) translate(5px, 5px); }
+        .active .line2 { opacity: 0; }
+        .active .line3 { transform: rotate(-45deg) translate(5px, -5px); }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="fixed w-full z-50 p-6 flex justify-between items-center mix-blend-difference text-white">
+        <a href="/" class="text-2xl font-bold tracking-tighter">Voku.Studio™</a>
+        <nav class="hidden md:flex gap-8 uppercase text-sm">
+            <a href="#works" class="hover:underline">Works</a>
+            <a href="#artifacts" class="hover:underline">Artifacts</a>
+            <a href="#about" class="hover:underline">About</a>
+            <a href="#contact" class="hover:underline">Contact</a>
+        </nav>
+        <button id="menuBtn" class="md:hidden flex flex-col gap-1 z-50">
+            <span class="line1 w-6 h-0.5 bg-white block"></span>
+            <span class="line2 w-6 h-0.5 bg-white block"></span>
+            <span class="line3 w-6 h-0.5 bg-white block"></span>
+        </button>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 bg-[#0a0a0a] text-white z-40 hidden flex-col items-center justify-center gap-8 text-2xl uppercase">
+        <a href="#works">Works</a>
+        <a href="#artifacts">Artifacts</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <main class="min-h-screen flex flex-col justify-center items-center px-6">
+        <section class="text-center">
+            <h1 class="text-[10vw] font-bold leading-none voku-font">VOKU STUDIO</h1>
+            <p class="mt-6 text-lg max-w-md mx-auto">Creative studio focused in crafting with AI. Born from the desire to explore new forms of communication.</p>
+        </section>
+
+        <!-- Slider Placeholder -->
+        <div class="w-full mt-20 overflow-hidden">
+            <div id="slider" class="flex gap-4 animate-scroll">
+                <img src="https://placehold.co/400x500/000/fff?text=Project+1" class="w-64 h-80 object-cover">
+                <img src="https://placehold.co/400x500/000/fff?text=Project+2" class="w-64 h-80 object-cover">
+                <img src="https://placehold.co/400x500/000/fff?text=Project+3" class="w-64 h-80 object-cover">
+                <img src="https://placehold.co/400x500/000/fff?text=Project+4" class="w-64 h-80 object-cover">
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="p-10 border-t border-black mt-20">
+        <div class="grid md:grid-cols-3 gap-8">
+            <div>
+                <h2 class="font-bold mb-4">Voku.Studio™</h2>
+                <p class="text-sm">Based in Madrid with an international reach.</p>
+            </div>
+            <div class="flex flex-col gap-2 text-sm">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Legal Notice</a>
+                <a href="#">Cookies Policy</a>
+            </div>
+            <div class="text-sm">
+                © 2026 Voku.Studio™
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            menuBtn.classList.toggle('active');
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        // Simple Slider Animation
+        const slider = document.getElementById('slider');
+        let scrollPos = 0;
+        function animate() {
+            scrollPos -= 1;
+            if (Math.abs(scrollPos) > 300) scrollPos = 0;
+            slider.style.transform = `translateX(${scrollPos}px)`;
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
